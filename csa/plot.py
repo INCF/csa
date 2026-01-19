@@ -91,7 +91,11 @@ def gplot2d(g, N, color=None, show=True):
 
 def gplotsel2d(g, cset, source=elementary.N, target=elementary.N,
                N0=900, N1=None, value=None, range=[], lines=True):
-
+# If source/target not provided, pick first 100 neurons only to prevent MemoryError
+    if source is None:
+        source = range(min(100, len(cset)))  # limit to first 100 neurons
+    if target is None:
+        target = range(min(100, len(cset)))
     matplotlib, _plt = _require_matplotlib()
 
     N1 = N0 if N1 is None else N1
