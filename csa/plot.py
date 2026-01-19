@@ -19,6 +19,14 @@
 import numpy as _numpy
 import matplotlib
 import matplotlib.pyplot as _plt
+from matplotlib.colors import ListedColormap
+
+# Color mapping for masks in show()
+MASK_COLOR = {
+    'full': 'purple',
+    'oneToOne': 'purple',
+    'randomMask': 'green',
+}
 
 from . import elementary
 
@@ -40,9 +48,15 @@ def show (cset, N0 = 30, N1 = None):
     N1 = N0 if N1 == None else N1
     _plt.clf ()
     _plt.axis ('equal')
+    # Determine color from mask type
+    mask_tag = getattr(cset, 'tag', None)
+    color = MASK_COLOR.get(mask_tag, 'gray')
+    # Create a colormap with only this color
+    cmap = ListedColormap([color_name])
     a = _numpy.zeros ((N0, N1))
     for (i, j) in elementary.cross (range (N0), range (N1)) * cset:
         a[i,j] += 1.0
+    # Show with consistent color
     _plt.imshow (a, interpolation='nearest', vmin = 0.0, vmax = 1.0)
     _plt.show ()
 
