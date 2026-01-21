@@ -13,7 +13,7 @@ Standards-Version: 4.7.3
 Homepage: https://github.com/INCF/csa
 
 Package: python3-csa
-Architecture: any
+Architecture: all
 Depends: ${python3:Depends}, ${misc:Depends}, python3-numpy, python3-matplotlib
 Description: Connection-Set Algebra (CSA) implemented in Python
  The CSA library provides elementary connection-sets and operators for
