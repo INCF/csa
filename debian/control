@@ -1,6 +1,5 @@
 Source: python-csa
 Section: python
-Priority: optional
 Maintainer: Mikael Djurfeldt <mdj@debian.org>
 Build-Depends:
  debhelper-compat (= 13),
@@ -10,7 +9,7 @@ Build-Depends:
  python3-pytest,
  python3-numpy,
  python3-matplotlib,
-Standards-Version: 4.4.1
+Standards-Version: 4.7.3
 Homepage: https://github.com/INCF/csa
 
 Package: python3-csa
