@@ -71,6 +71,22 @@ N = _iset.N
 # Cartesian product
 #
 def cross (set0, set1):
+    """
+    Compute the Cartesian product of two sets.
+
+    Note
+    ----
+    The Cartesian product returned by `cross()` is not automatically
+    restricted to a finite mask. When visualized using `show()`,
+    connections may appear in the default (infinite) mask unless
+    explicitly multiplied with a finite mask.
+
+    Example
+    -------
+    # To obtain a bounded all-to-all connectivity pattern:
+    cross(A, B) * full(len(A), len(B))
+    """
+
     return _cs.intervalSetMask (set0, set1)
 
 # Elementary masks
