@@ -171,5 +171,3 @@ def euclidMetric3d (g1, g2 = None):
     """
     g2 = g1 if g2 == None else g2
     return lambda i, j: euclidDistance3d (g1 (i), g2 (j))
-
-
