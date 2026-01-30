@@ -105,7 +105,9 @@ def grid3d(width, xScale = 1.0, yScale = 1.0, zScale = 1.0, x0 = 0.0, y0 = 0.0, 
     yScale /= width
     zScale /= width
     g = lambda i: \
-        (x0 + xScale * (i % width), y0 + yScale * ((i % (width*width)) / width), z0 + zScale * (i / (width*width)))
+        (x0 + xScale * (i % width), 
+         y0 + yScale * ((i % (width*width)) // width), 
+         z0 + zScale * (i // (width*width)))
     g.type = 'grid3d'
     g.width = width
     g.xScale = xScale
