@@ -28,10 +28,26 @@ from .csaobject import registerTag
 
 # Connection-Set constructor
 #
-def cset (mask, *valueSets):
+def cset(mask, *valueSets):
+    """
+    Construct a ConnectionSet from a mask and optional value sets.
+
+    Parameters
+    ----------
+    mask : Mask
+        A mask defining the connectivity pattern.
+    *valueSets : ValueSet
+        Optional value sets associated with the connection set.
+
+    Returns
+    -------
+    ConnectionSet or Mask
+        If value sets are provided, returns a ConnectionSet object.
+        Otherwise, returns the mask unchanged.
+    """
     if valueSets:
-        c = _cs.ExplicitCSet (mask, *valueSets)
-        return _cs.ConnectionSet (c)
+        c = _cs.ExplicitCSet(mask, *valueSets)
+        return _cs.ConnectionSet(c)
     else:
         return mask
 
@@ -63,15 +79,45 @@ def vset (obj):
 
 # Intervals
 #
-def ival (beg, end):
-    return _iset.IntervalSet ((beg, end))
+def ival(beg, end):
+    """
+    Create an IntervalSet representing a closed interval.
+
+    Parameters
+    ----------
+    beg : int
+        Beginning of the interval.
+    end : int
+        End of the interval.
+
+    Returns
+    -------
+    IntervalSet
+        An interval set containing the specified range.
+    """
+    return _iset.IntervalSet((beg, end))
 
 N = _iset.N
 
 # Cartesian product
 #
-def cross (set0, set1):
-    return _cs.intervalSetMask (set0, set1)
+def cross(set0, set1):
+    """
+    Compute the Cartesian product mask between two interval sets.
+
+    Parameters
+    ----------
+    set0 : IntervalSet
+        The first interval set.
+    set1 : IntervalSet
+        The second interval set.
+
+    Returns
+    -------
+    Mask
+        A mask representing the Cartesian product of the two sets.
+    """
+    return _cs.intervalSetMask(set0, set1)
 
 # Elementary masks
 #
